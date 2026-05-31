@@ -18,7 +18,7 @@ function ThemeButton() {
       <Button
         variant="tertiary-neutral"
         icon={<ThemeIcon aria-hidden />}
-        aria-label="Endre tema"
+        aria-label="Change theme"
       />
     );
   }
@@ -26,7 +26,9 @@ function ThemeButton() {
   return (
     <Tooltip
       content={
-        resolvedTheme === "dark" ? "Endre til lyst tema" : "Endre til mørkt tema"
+        resolvedTheme === "dark"
+          ? "Change to light theme"
+          : "Change to dark theme"
       }
     >
       <Button
@@ -34,7 +36,9 @@ function ThemeButton() {
         icon={<ThemeIcon aria-hidden />}
         onClick={() => setTheme(resolvedTheme === "light" ? "dark" : "light")}
         aria-label={
-          resolvedTheme === "dark" ? "Endre til lyst tema" : "Endre til mørkt tema"
+          resolvedTheme === "dark"
+            ? "Change to light theme"
+            : "Change to dark theme"
         }
       />
     </Tooltip>
