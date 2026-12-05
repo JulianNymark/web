@@ -50,6 +50,9 @@ RUN pnpm run build
 # Node.js directly against the standalone server bundle — not via pnpm.
 FROM base AS runner
 
+RUN groupadd --system --gid 1001 nodejs && useradd --system --uid 1001 --gid nodejs nextjs
+USER nextjs
+
 # Copy the three artifacts produced by Next.js standalone output:
 #   1. .next/standalone — the minimal server + its own node_modules copy
 #   2. .next/static     — hashed client-side assets (CSS, JS chunks, etc.)
